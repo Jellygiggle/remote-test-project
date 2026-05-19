@@ -1,0 +1,12 @@
+{
+  "name": "remote-test-project",
+  "version": "1.0.0",
+  "description": "A sample project for testing qodercli --remote",
+  "main": "src/index.js",
+  "scripts": {
+    "start": "node src/index.js",
+    "test": "node src/test.js"
+  },
+  "keywords": ["qodercli", "test"],
+  "license": "MIT"
+}
