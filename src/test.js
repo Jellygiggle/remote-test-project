@@ -42,5 +42,24 @@ const stats = manager.getStats();
 assert(stats.total === 1, '统计总数正确');
 assert(stats.completed === 1, '统计已完成数正确');
 
+// Test: 按截止日期排序
+const sortManager = new TaskManager();
+sortManager.addTask('稍后', '中', '2026-06-10');
+sortManager.addTask('最早', '高', '2026-05-20');
+sortManager.addTask('无截止', '低');
+sortManager.addTask('居中', '中', '2026-05-25');
+
+const ascSorted = sortManager.sortByDueDate();
+assert(ascSorted[0].title === '最早', '升序排序第一个是最早的截止日期');
+assert(ascSorted[1].title === '居中', '升序排序第二个是居中的截止日期');
+assert(ascSorted[2].title === '稍后', '升序排序第三个是较晚的截止日期');
+assert(ascSorted[3].title === '无截止', '没有截止日期的任务排在最后');
+
+const descSorted = sortManager.sortByDueDate('desc');
+assert(descSorted[0].title === '稍后', '降序排序第一个是最晚的截止日期');
+assert(descSorted[3].title === '无截止', '降序排序中没有截止日期的任务依然在最后');
+
+assert(sortManager.tasks[0].title === '稍后', '排序不修改原始任务顺序');
+
 console.log(`\nResults: ${passed} passed, ${failed} failed`);
 process.exit(failed > 0 ? 1 : 0);
