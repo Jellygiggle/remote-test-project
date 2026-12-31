@@ -48,4 +48,4 @@ jobs:
             AUTHOR: ${{ github.event.comment.user.login }}
             URL: ${{ github.event.comment.html_url }}
             BODY: ${{ github.event.comment.body }}
-            OUTPUT_LANGUAGE:Chinese
+            OUTPUT_LANGUAGE:English
